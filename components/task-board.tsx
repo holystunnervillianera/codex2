@@ -45,7 +45,7 @@ export function TaskBoard() {
     <div className="h-full overflow-y-auto">
       <div className="mb-4">
         <h2 className="text-xl font-semibold">Task Board</h2>
-        <p className="text-sm text-muted-foreground">Track autonomous task completion and progress</p>
+        <p className="text-sm text-muted-foreground">Visual task boxes for autonomous work, project spawning, updates, and operator tracking</p>
       </div>
 
       {tasks.length === 0 ? (
@@ -76,11 +76,18 @@ export function TaskBoard() {
 
                     <p className="text-xs text-muted-foreground mb-3 line-clamp-2">{task.description}</p>
 
-                    {task.assignedAgent && (
-                      <div className="flex items-center gap-2 mb-3">
-                        <Badge variant="secondary" className="text-xs">
-                          {task.assignedAgent}
-                        </Badge>
+                    {(task.project || task.assignedAgent) && (
+                      <div className="flex flex-wrap items-center gap-2 mb-3">
+                        {task.project && (
+                          <Badge variant="outline" className="text-xs">
+                            {task.project}
+                          </Badge>
+                        )}
+                        {task.assignedAgent && (
+                          <Badge variant="secondary" className="text-xs">
+                            {task.assignedAgent}
+                          </Badge>
+                        )}
                       </div>
                     )}
 
