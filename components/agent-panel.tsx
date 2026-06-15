@@ -9,6 +9,8 @@ import { useAgentStore } from "@/lib/store"
 export function AgentPanel() {
   const { agents, toggleAgentStatus, deleteAgent } = useAgentStore()
 
+  const tierLabel = { operator: "Me", copartner: "Co-partner", management: "Management", ecosystem: "Ecosystem", workforce: "Workforce" } as const
+
   const getStatusColor = (status: string) => {
     switch (status) {
       case "active":
@@ -25,8 +27,8 @@ export function AgentPanel() {
   return (
     <div className="h-full overflow-y-auto">
       <div className="mb-4">
-        <h2 className="text-xl font-semibold">Active Agents</h2>
-        <p className="text-sm text-muted-foreground">Manage your AI agents and their configurations</p>
+        <h2 className="text-xl font-semibold">Sovereign Agent Hierarchy</h2>
+        <p className="text-sm text-muted-foreground">Me → Digital Kassandra → top-level management → ecosystems → spawnable workforces</p>
       </div>
 
       {agents.length === 0 ? (
@@ -46,7 +48,7 @@ export function AgentPanel() {
                   </div>
                   <div>
                     <h3 className="font-medium">{agent.name}</h3>
-                    <p className="text-xs text-muted-foreground">{agent.type}</p>
+                    <p className="text-xs text-muted-foreground">{tierLabel[agent.tier]} · {agent.type}</p>
                   </div>
                 </div>
                 <div className={`w-2 h-2 rounded-full ${getStatusColor(agent.status)}`} />
@@ -55,7 +57,7 @@ export function AgentPanel() {
               <p className="text-sm text-muted-foreground mb-3 line-clamp-2">{agent.description}</p>
 
               <div className="flex flex-wrap gap-1 mb-3">
-                {agent.capabilities.map((cap, idx) => (
+                {[...agent.capabilities, ...agent.privileges].map((cap, idx) => (
                   <Badge key={idx} variant="secondary" className="text-xs">
                     {cap}
                   </Badge>

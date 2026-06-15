@@ -79,10 +79,10 @@ export function ChatInterface() {
             <div className="space-y-2">
               <Bot className="h-12 w-12 mx-auto text-muted-foreground" />
               <p className="text-muted-foreground">
-                Start a conversation to create agents, assign tasks, or manage your projects
+                Talk to Digital Kassandra to spawn projects, agents, workforces, task boxes, integrations, and launch checklists
               </p>
               <p className="text-sm text-muted-foreground">
-                Try: "Create an agent to research competitor pricing" or "Deploy a content creation swarm"
+                Try: "Spawn a 6-agent workforce for a Stripe SaaS project" or "Reset launch state ready for deployment"
               </p>
             </div>
           </div>
@@ -130,7 +130,7 @@ export function ChatInterface() {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder="Ask me to create agents, assign tasks, or manage projects..."
+            placeholder="Message Digital Kassandra: projects, task boxes, agents, secrets, deployments, browser-use..."
             className="min-h-[60px] max-h-[200px] resize-none"
             disabled={isProcessing}
           />
